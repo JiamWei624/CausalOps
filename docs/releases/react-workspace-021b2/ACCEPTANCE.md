@@ -1,4 +1,6 @@
-# CausalOps 0.21.0b2 本地维护候选验收
+# CausalOps 0.21.0b2 · 发布前验收记录
+
+正文记录当时的候选验收范围及结果。当前 0.21.0b2 已作为公开 Beta 源码发布，见[维护说明](RELEASE_NOTES.md)。
 
 ## 实际执行结果
 
@@ -24,4 +26,4 @@
 
 源码包的PACKAGE_MANIFEST.json列出除其自身以外的全部Git文件哈希；application-wheel.json绑定本次真实b2 wheel。最终源码zip、wheel与依赖锁文件以交付SHA256SUMS为准。
 
-本候选仅本地准备，未推送GitHub、修改main、覆盖b1、创建Release或标签。
+在本验收记录形成时，候选仍处于本地准备阶段。后续公开状态以维护说明及 GitHub 对应分支为准。

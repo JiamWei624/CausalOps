@@ -1,17 +1,17 @@
 <!-- release: 0.21.0b2 -->
-# CausalOps 0.21.0b2 可信交付维护候选
+# CausalOps 0.21.0b2 · 公开 Beta
 
 **可审核、可追溯的 AI 数据科学研究工作台。React 默认入口，Streamlit 完整兼容入口。**
 
-Windows x64 · Python 3.11 · 本地单用户 · 单表双组二元受控研究。本文对应本地候选；是否正式公开以经过授权的Beta分支与完整SHA为准，main源码与独立Beta可能不同。
+Windows x64 · Python 3.11 · 本地单用户 · 单表双组二元受控研究。此版本通过[独立的公开 Beta 分支](https://github.com/JiamWei624/CausalOps/tree/beta/react-workspace-0.21.0b2-20261117)提供源码。产品快照固定在[公开提交](https://github.com/JiamWei624/CausalOps/commit/32bb56c3521ac1e8c2e197ba7a4e602708bab0bb)。仓库默认分支 main 保留 0.16.0 预览源码。
 
-0.21.0b1为已公开Beta；0.21.0b2为本地维护候选，尚未公开推送。修复报告方法说明、采纳状态、聊天估计方法和控制竞态回执，明确100000行上传限制。旧诊断升级后可能需要显式重新核验，历史统计结果与研究决定保留。
+0.21.0b2 是最新公开 Beta，更新了报告方法说明、候选采纳状态、聊天估计方法和控制竞态回执，并明确 100,000 行交互上传限制。升级时保留历史统计结果与研究决定。需要重新核验的旧诊断可通过界面显式检查。
 
 [维护版说明与升级](docs/releases/react-workspace-021b2/RELEASE_NOTES.md)
 
-以下工作台总览沿用b1真实截图；本版升级截图见维护说明。
+以下为 0.21.0b2 安装版浏览器截图，采用公开 NSW 研究数据。更多截图见维护说明。
 
-![真实React工作台](docs/releases/react-workspace-beta/assets/workspace-1440.png)
+![0.21.0b2 React 工作台及研究上下文](docs/releases/react-workspace-021b2/assets/b2-upgrade-experiment-panel.png)
 
 提出问题 → 导入CSV/Parquet → 确认数据合同 → 生成确定性候选 → 显式采纳 → 正式人工批准 → 单独开始 → 真实统计与报告 → 显式证据诊断 → 保存研究决定。
 
@@ -19,15 +19,20 @@ Windows x64 · Python 3.11 · 本地单用户 · 单表双组二元受控研究�
 
 ## 安装与启动
 
-建议在独立Python 3.11环境使用本版本附带的Windows锁定依赖。发行包已包含React生产资源，**运行不需要Node.js或npm**。
+从公开 Beta 源码启动时，请使用独立的 Python 3.11 环境及该版本的 Windows 锁定依赖。源码自带 React 生产资源，普通安装无需 Node.js 或 npm。
 
 ```powershell
-python -m venv .venv
+git clone --single-branch --branch beta/react-workspace-0.21.0b2-20261117 https://github.com/JiamWei624/CausalOps.git CausalOps-beta
+cd CausalOps-beta
+git checkout --detach 32bb56c3521ac1e8c2e197ba7a4e602708bab0bb
+py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-windows-py311.lock.txt
-.\.venv\Scripts\python.exe -m pip install --no-deps .\causalops_agent-0.21.0b2-py3-none-any.whl
+.\.venv\Scripts\python.exe -m pip install --no-deps .
 .\.venv\Scripts\python.exe -m pip check
 .\.venv\Scripts\causalops-workbench.exe --workspace .\causalops-workspace
 ```
+
+已有可核验 wheel 的用户可按安装指南操作。
 
 标准命令会核验资源、启动两个受管理本地服务，然后打开React。默认React为`http://127.0.0.1:8790`，完整兼容工作台为`http://127.0.0.1:8791`。两者共用明确指定的`CAUSALOPS_HOME`，不复制第二套统计结果。
 
@@ -43,7 +48,7 @@ causalops-workbench --workspace .\causalops-workspace --diagnose
 
 不要同时把不同版本的源码与安装包混入一个运行环境。升级保留历史只读记录；旧源码批准不自动获得新版执行权限。升级前请等待或暂停研究并停止原服务。
 
-[完整安装说明](docs/current/INSTALLATION.md) · [React完整使用教程](docs/current/REACT_WORKSPACE_GUIDE.md) · [覆盖矩阵](docs/releases/react-workspace-beta/COVERAGE.md) · [候选验收](docs/releases/react-workspace-021b2/ACCEPTANCE.md) · [限制与安全](docs/releases/react-workspace-beta/SECURITY_AND_LIMITS.md)
+[完整安装说明](docs/current/INSTALLATION.md) · [React完整使用教程](docs/current/REACT_WORKSPACE_GUIDE.md) · [覆盖矩阵](docs/releases/react-workspace-beta/COVERAGE.md) · [发布前验收记录](docs/releases/react-workspace-021b2/ACCEPTANCE.md) · [限制与安全](docs/releases/react-workspace-beta/SECURITY_AND_LIMITS.md)
 
 ## 实际能力
 
