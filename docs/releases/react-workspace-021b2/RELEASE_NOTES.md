@@ -1,6 +1,6 @@
-# CausalOps 0.21.0b2 可信交付维护候选
+# CausalOps 0.21.0b2 · 公开 Beta 维护说明
 
-0.21.0b1是已公开的React Beta；本0.21.0b2为独立本地候选，未授权推送。
+0.21.0b2 接续 0.21.0b1，是当前[公开 Beta](https://github.com/JiamWei624/CausalOps/tree/beta/react-workspace-0.21.0b2-20261117)。软件源码快照为[公开提交](https://github.com/JiamWei624/CausalOps/commit/32bb56c3521ac1e8c2e197ba7a4e602708bab0bb)。仓库 main 继续保留 0.16.0 预览源码。
 
 ## 本版维护
 
@@ -13,9 +13,9 @@
 
 ## 升级
 
-先停止b1、备份工作区，再升级wheel并使用同一工作区路径启动。无需迁移数据库路径，不自动重算统计。旧批准仅保留历史，不自动拥有新版执行权限。诊断需重新核验时，从研究面板进入“重新检查研究证据”，在诊断阅读页再次显式提交。真正的来源损坏继续拒绝。
+先停止 b1 并备份工作区，按安装指南安装指定的 b2 软件后，以同一工作区路径启动。无需迁移数据库路径，不自动重算统计。旧批准仅保留历史，不自动拥有新版执行权限。诊断需重新核验时，从研究面板进入“重新检查研究证据”，在诊断阅读页再次显式提交。真正的来源损坏继续拒绝。
 
-[安装与升级教程](../../current/INSTALLATION.md) · [React使用教程](../../current/REACT_WORKSPACE_GUIDE.md) · [候选验收](ACCEPTANCE.md)
+[安装与升级教程](../../current/INSTALLATION.md) · [React使用教程](../../current/REACT_WORKSPACE_GUIDE.md) · [发布前验收记录](ACCEPTANCE.md)
 
 ## 保留的能力边界
 

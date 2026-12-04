@@ -2,9 +2,9 @@
 
 本说明适用于Windows x64、Python 3.11和本地单用户。React是默认受限研究工作台；Streamlit完整兼容入口同时启动，使用同一个工作区。发行包包含前端，无需Node.js。开发人员修改前端时才需要Node与npm。
 
-## 1. 安装发行包
+## 1. 使用已持有的 wheel
 
-先将wheel、`requirements-windows-py311.lock.txt`和SHA-256清单放在同一目录，核对下载来源与清单；本地候选不代表已发布下载地址。
+[0.21.0b2 公开 Beta](https://github.com/JiamWei624/CausalOps/tree/beta/react-workspace-0.21.0b2-20261117)提供源码。首次安装请优先使用第 4 节的公开源码路径。此节适用于已持有可核验的 0.21.0b2 wheel、锁文件和 SHA-256 清单的用户。安装前核对来源及文件指纹。
 
 ```powershell
 py -3.11 -m venv .venv
@@ -42,11 +42,14 @@ causalops-workbench --workspace .\causalops-workspace --diagnose
 causalops-workbench --workspace .\causalops-workspace --no-browser
 ```
 
-## 4. 从清洁源码包安装
+## 4. 从 GitHub 公开源码安装
 
-解压`causalops-agent-0.21.0b2-source.zip`并进入项目目录。源码包也包含已构建资源，因此下面不需要Node：
+在 Windows x64 准备 Git 与 Python 3.11。使用公开 Beta 分支并固定到[产品提交](https://github.com/JiamWei624/CausalOps/commit/32bb56c3521ac1e8c2e197ba7a4e602708bab0bb)。此快照包含已构建前端资源，普通安装无需 Node.js。
 
 ```powershell
+git clone --single-branch --branch beta/react-workspace-0.21.0b2-20261117 https://github.com/JiamWei624/CausalOps.git CausalOps-beta
+cd CausalOps-beta
+git checkout --detach 32bb56c3521ac1e8c2e197ba7a4e602708bab0bb
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-windows-py311.lock.txt
 .\.venv\Scripts\python.exe -m pip install --no-deps .
