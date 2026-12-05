@@ -1,0 +1,122 @@
+[
+  {
+    "output": "originals/workbench.png",
+    "original_file": "b2-upgrade-experiment-panel.png",
+    "sha256": "e5d5a79d1218d10fe4b55e73f9a62b5e27a5fec3f14943b1002276efc7b2cd49",
+    "edition": "0.21.0b2 已公开的安装版画面",
+    "dataset": "公开 NSW 研究",
+    "already_public": true,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "focus_crop": [
+      1128,
+      72,
+      1440,
+      550
+    ],
+    "hero_crop": [
+      312,
+      82,
+      1062,
+      280
+    ]
+  },
+  {
+    "output": "originals/contract.png",
+    "original_file": "legal-small-csv-real-722-records.png",
+    "sha256": "c25e25f6f842cafacba742ca3144a3a5733ba681cfda1da5d4a2e202dceecfa7",
+    "edition": "0.21.0b2 安装验收画面",
+    "dataset": "公开 NSW 示例",
+    "already_public": false,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "focus_crop": [
+      287,
+      155,
+      1047,
+      710
+    ]
+  },
+  {
+    "output": "originals/plan.png",
+    "original_file": "P1-T3-adopted-fixed.png",
+    "sha256": "e44dc3f1d3110b54c997c33fd6c35fc847120747f72fa55354cc8c578eabfe13",
+    "edition": "0.21.0b2 安装验收画面",
+    "dataset": "公开 NSW 示例的另一指标",
+    "already_public": false,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "focus_crop": [
+      434,
+      159,
+      1229,
+      699
+    ]
+  },
+  {
+    "output": "originals/approval.png",
+    "original_file": "cancel-boundary-approved.png",
+    "sha256": "04ae89b2282dfe46472c51c90b21e60149d32feac3f08c25d78e94cc819cb337",
+    "edition": "0.21.0b2 发布前安装验收",
+    "dataset": "公开 NSW 研究的控制复验",
+    "already_public": false,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "focus_crop": [
+      391,
+      291,
+      1285,
+      679
+    ]
+  },
+  {
+    "output": "originals/report.png",
+    "original_file": "b2-upgrade-descriptive-report.png",
+    "sha256": "fc5a7da1f6d62301f48821eb48a3120beb12d05317227256f43ce75aeeb63d22",
+    "edition": "0.21.0b2 已公开的安装版画面",
+    "dataset": "独立合成数据",
+    "already_public": true,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "focus_crop": [
+      446,
+      360,
+      1212,
+      720
+    ],
+    "hero_crop": [
+      449,
+      363,
+      1234,
+      683
+    ]
+  },
+  {
+    "output": "originals/diagnosis.png",
+    "original_file": "b2-upgrade-experiment-rechecked.png",
+    "sha256": "d833844aab2187ac8dc5a739cb2049bbd677d75c55c51a5407cd6d5054bb6bde",
+    "edition": "0.21.0b2 已公开的安装版画面",
+    "dataset": "公开 NSW 研究",
+    "already_public": true,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "focus_crop": [
+      438,
+      177,
+      1235,
+      710
+    ]
+  }
+]

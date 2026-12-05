@@ -4,30 +4,7 @@
 
 ## 两条研究入口
 
-```mermaid
-flowchart TD
-    subgraph UI["本地交互"]
-        R["React / TypeScript · 默认工作台"]
-        S["Streamlit · 完整专业工作台"]
-    end
-    A["FastAPI · 会话、合同、候选、回执"]
-    C["原生研究协调器 · 审批、步骤、恢复"]
-    G["ResearchService + LangGraph · 路由、人审中断"]
-    K["本地方法知识 · 词法检索和引用"]
-    M["可选模型 · 受约束候选"]
-    T["探索 / 研究 / 进阶原生统计工具"]
-    E["本地 SQLite、数据工件、Run 与报告"]
-    R --> A --> C
-    S --> C
-    S --> G
-    G --> K
-    G --> T
-    G -. 明确许可后 .-> M
-    C --> T
-    C --> E
-    G --> E
-    T --> E
-```
+[![公开 Beta system-architecture](assets/visual-refresh/png/system-architecture.png)](assets/visual-refresh/svg/system-architecture.svg)
 
 | 层次 | 主要职责 | 公开源码 |
 | --- | --- | --- |
@@ -40,24 +17,9 @@ flowchart TD
 
 ## 从数据到可信结果
 
-```mermaid
-sequenceDiagram
-    participant U as 用户
-    participant W as React 工作台
-    participant C as 原生协调器
-    participant T as Python 统计工具
-    participant E as 原生运行与报告
-    U->>W: 导入本地数据并确认分析口径
-    W->>C: 生成有限待审候选
-    C-->>U: 提交方法、字段和限制供审核
-    U->>W: 显式采纳并单独进行正式批准
-    U->>W: 独立启动已批准的计划
-    W->>C: 派发绑定到该版本的执行请求
-    C->>T: 审计后按允许路径计算
-    T->>E: 保存 Run、样本、方法及估计
-    C->>E: 核对上游身份并整合正式报告
-    E-->>W: 交付报告、回执和来源
-```
+[![公开 Beta 的研究设计、可信统计及证据追踪全景](assets/visual-refresh/png/capabilities.png)](assets/visual-refresh/svg/capabilities.svg)
+
+[![公开 Beta research-workflow](assets/visual-refresh/png/research-workflow.png)](assets/visual-refresh/svg/research-workflow.svg)
 
 1. **范围**。单表两组二元研究登记分析单位、结果及组编码、时间窗口和分配机制。用户的随机化声明始终保留为声明。
 2. **权限**。候选只用于审阅。采纳、正式批准和独立启动有各自的操作，批准绑定实际数据与计划版本。
@@ -69,12 +31,16 @@ sequenceDiagram
 
 ## Agent、RAG 与会话上下文
 
+[![专业路径中的词法方法检索与引用](assets/visual-refresh/png/method-retrieval.png)](assets/visual-refresh/svg/method-retrieval.svg)
+
 - **React 默认体验**。公开版对话使用本地确定性解释。会话绑定含当前研究、数据和运行引用，每次回答保存其所属绑定。会话切换及历史阅读保留各自的来源。
 - **专业工作流**。Streamlit 经 ResearchService 进行规则和受限任务分流。LangGraph 持久化检查点和人审中断。恢复时仍需领域服务核对原批准。React 固定研究直接走原生协调器。
 - **检索与引用**。冻结知识库由方法卡、分段及来源记录组成。检索结合字符 n-gram TF-IDF、余弦相似度和词法锚点，按卡及相关段落返回依据。引用校验绑定本轮命中和来源版本。方法卡的适用条件是供审阅的知识，当前数据能否满足需另行核实。
-- **模型和工具**。专业入口可在用户明确授权后使用受约束的模型候选。统计运行由原生工具按方法和批准执行。公开模型默认关闭。
+- **模型和工具**。当专业单次研究的任务与许可允许时，ResearchService 可将已登记的合同摘要、相关会话上下文和检索内容用于规划候选；方法解释单独校验本轮引用。专业工作台的受限候选入口也可在确认外发范围后调用模型，并在本地校验合同与方法白名单。统计运行由原生工具按方法和正式批准执行。公开模型默认关闭。
 
 [方法卡](https://github.com/JiamWei624/CausalOps/blob/32bb56c3521ac1e8c2e197ba7a4e602708bab0bb/src/causalops/knowledge/catalog.json) · [词法检索与引用校验](https://github.com/JiamWei624/CausalOps/blob/32bb56c3521ac1e8c2e197ba7a4e602708bab0bb/src/causalops/knowledge/retrieval.py) · [LangGraph 入口](https://github.com/JiamWei624/CausalOps/blob/32bb56c3521ac1e8c2e197ba7a4e602708bab0bb/src/causalops/orchestration/research_graph.py) · [React 教程](https://github.com/JiamWei624/CausalOps/blob/32bb56c3521ac1e8c2e197ba7a4e602708bab0bb/docs/current/REACT_WORKSPACE_GUIDE.md)
+
+[会话上下文](https://github.com/JiamWei624/CausalOps/blob/32bb56c3521ac1e8c2e197ba7a4e602708bab0bb/src/causalops/application/conversation.py) · [合同摘要](https://github.com/JiamWei624/CausalOps/blob/32bb56c3521ac1e8c2e197ba7a4e602708bab0bb/src/causalops/application/task_readiness.py) · [受限候选校验](https://github.com/JiamWei624/CausalOps/blob/32bb56c3521ac1e8c2e197ba7a4e602708bab0bb/src/causalops/application/constrained_planning.py)
 
 ## 适用边界与验证口径
 
@@ -83,3 +49,9 @@ React 支持单表、双组、二元结果的受限描述与 A/B。专业入口�
 公开发布前验收及 Windows CI 单列记录。浏览器验证来自实际安装环境的脚本操作。当前未完成独立真人试用。0.22.0b1 的结构化结果读取、扩展研究决定记忆、主动证据诊断和单轮受控后续研究属于未发行的本地候选。
 
 [工程和浏览器验收](https://github.com/JiamWei624/CausalOps/blob/32bb56c3521ac1e8c2e197ba7a4e602708bab0bb/docs/releases/react-workspace-021b2/ACCEPTANCE.md) · [公开 CI](https://github.com/JiamWei624/CausalOps/actions/runs/44084568808) · [安全与限制](https://github.com/JiamWei624/CausalOps/blob/32bb56c3521ac1e8c2e197ba7a4e602708bab0bb/docs/releases/react-workspace-beta/SECURITY_AND_LIMITS.md) · [返回项目主页](../README.md)
+
+## 报告证据与界面
+
+[![证据如何从批准流向 Run 与报告](assets/visual-refresh/png/evidence-trace.png)](assets/visual-refresh/svg/evidence-trace.svg)
+
+[六步实际界面导览](PUBLIC_BETA_VISUAL_TOUR.md)
