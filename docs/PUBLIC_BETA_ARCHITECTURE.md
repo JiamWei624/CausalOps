@@ -55,3 +55,9 @@ React 支持单表、双组、二元结果的受限描述与 A/B。专业入口�
 [![证据如何从批准流向 Run 与报告](assets/visual-refresh/png/evidence-trace.png)](assets/visual-refresh/svg/evidence-trace.svg)
 
 [六步实际界面导览](PUBLIC_BETA_VISUAL_TOUR.md)
+
+## Hillstrom 公开案例
+
+[![Hillstrom 指定两组的两周访问率与绝对差](assets/visual-refresh/png/hillstrom-case.png)](assets/visual-refresh/svg/hillstrom-case.svg)
+
+示例仅比较男装邮件组和未发邮件组，结果为两周内是否访问网站。[原始数据发布说明](https://blog.minethatdata.com/2008/03/minethatdata-e-mail-analytics-and-data.html) · [原分析表 1–2](https://stochasticsolutions.com/pdf/HillstromChallenge.pdf)
